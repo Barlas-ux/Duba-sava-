@@ -1,6 +1,6 @@
-const V='duba-v3',THREE='https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./maskable-512.png','./apple-touch-icon.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all([c.addAll(FILES),c.add(THREE).catch(()=>{})])).then(()=>self.skipWaiting()))});
+const V='duba-v4',THREE='https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';
+const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./maskable-512.png','./apple-touch-icon.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.concat(THREE).map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
