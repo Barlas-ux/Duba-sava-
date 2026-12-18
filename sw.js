@@ -1,4 +1,4 @@
-const V='duba-v4',THREE='https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';
+const V='duba-v5',THREE='https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';
 const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.concat(THREE).map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
